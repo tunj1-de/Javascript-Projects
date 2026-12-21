@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampling Simulator</title>
+<meta name="description" content="Compare simple random, stratified and cluster sampling on a synthetic population.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; All projects</a>
+  <h1>Sampling Simulator</h1>
+  <p class="lead">A synthetic population of 2,000 households is split into 4 zones (strata), each holding 25 communities (clusters) of 20 households. Draw a sample to see which households are picked, then run thousands of samples to see how precise each design really is. The data is invented, so you know the true average income and can check every estimate against it.</p>
+
+  <div class="card">
+    <h2>1. The population</h2>
+    <div class="grid two">
+      <div>
+        <label for="zoneGap">Income gap between zones: <b id="zoneGapOut"></b></label>
+        <input type="range" id="zoneGap" min="0" max="0.6" step="0.05" value="0.3">
+        <label for="commSD">Similarity inside a community: <b id="commSDOut"></b></label>
+        <input type="range" id="commSD" min="0" max="0.8" step="0.05" value="0.35">
+        <p class="note">Higher gap means zones differ more, which helps stratified sampling. Higher similarity means households in the same community look alike, which hurts cluster sampling.</p>
+        <button id="newPop">Build a new population</button>
+      </div>
+      <div class="kpi" id="popInfo" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Draw one sample</h2>
+    <div class="row">
+      <div style="min-width:180px;flex:1">
+        <label for="design">Design</label>
+        <select id="design">
+          <option value="srs">Simple random sampling</option>
+          <option value="strat">Stratified (by zone)</option>
+          <option value="cluster">Cluster (whole communities)</option>
+        </select>
+      </div>
+      <div style="min-width:220px;flex:2">
+        <label for="nSize">Sample size: <b id="nSizeOut"></b> households</label>
+        <input type="range" id="nSize" min="40" max="400" step="20" value="200">
+      </div>
+      <div style="align-self:flex-end"><button class="primary" id="drawBtn">Draw a sample</button></div>
+    </div>
+    <canvas id="popCanvas" role="img" aria-label="Map of the population: each dot is a household, highlighted dots are in the sample" style="width:100%;margin-top:14px"></canvas>
+    <div class="legend"><span><i class="dot" style="background:var(--muted);opacity:.45"></i>Not sampled</span><span><i class="dot" id="legendSel"></i>In the sample</span><span>Each block is a community, each panel a zone</span></div>
+    <div class="kpi" id="oneResult" style="margin-top:12px" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Run many samples</h2>
+    <div class="row">
+      <div style="min-width:180px">
+        <label for="reps">Number of samples per design</label>
+        <select id="reps"><option>1000</option><option selected>2000</option><option>5000</option></select>
+      </div>
+      <div style="align-self:flex-end"><button class="primary" id="runBtn">Run the simulation</button></div>
+      <span class="note" id="runStatus" style="align-self:flex-end"></span>
+    </div>
+    <div class="chart-box" style="margin-top:14px"><canvas id="histChart" role="img" aria-label="Histogram of estimated mean income for each design"></canvas></div>
+    <div style="overflow-x:auto;margin-top:14px">
+      <table id="resultsTable"><thead><tr>
+        <th>Design</th><th class="num">Avg. households</th><th class="num">Bias</th><th class="num">Std. error</th><th class="num">Design effect</th><th class="num">95% CI coverage</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+    <h3>What this shows</h3>
+    <p id="insight" class="note" style="font-size:15px;color:var(--text)">Press "Run the simulation" to see the results.</p>
+    <p class="note">Design effect is the variance of a design divided by the variance of simple random sampling with the same number of households. Below 1 is better than random sampling, above 1 is worse. Coverage is how often the 95% interval contained the true mean; it should be close to 95%.</p>
+  </div>
+</div>
+
+<script src="../lib/chart.umd.js"></script>
+<script src="../assets/statlib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

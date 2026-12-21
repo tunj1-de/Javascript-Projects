@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGPA Calculator</title>
+<meta name="description" content="GPA and CGPA calculator for the Nigerian 5.0 grading scale, with degree classification and a target planner.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; All projects</a>
+  <h1>CGPA Calculator</h1>
+  <p class="lead">Add your courses for each semester to get your GPA, your cumulative GPA (CGPA) and your degree classification on the Nigerian 5.0 scale. Your entries are saved in this browser only.</p>
+
+  <details class="card">
+    <summary><b>Grading scale used</b> (check that it matches your department)</summary>
+    <div style="overflow-x:auto;margin-top:10px">
+      <table>
+        <thead><tr><th>Grade</th><th>Score</th><th class="num">Points</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>70 to 100</td><td class="num">5</td></tr>
+          <tr><td>B</td><td>60 to 69</td><td class="num">4</td></tr>
+          <tr><td>C</td><td>50 to 59</td><td class="num">3</td></tr>
+          <tr><td>D</td><td>45 to 49</td><td class="num">2</td></tr>
+          <tr><td>E</td><td>40 to 44</td><td class="num">1</td></tr>
+          <tr><td>F</td><td>0 to 39</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Classification: First Class 4.50 to 5.00, Second Class Upper 3.50 to 4.49, Second Class Lower 2.40 to 3.49, Third Class 1.50 to 2.39, Pass 1.00 to 1.49. Some institutions use slightly different bands.</p>
+  </details>
+
+  <div class="card">
+    <h2>Earlier results (optional)</h2>
+    <p class="note" style="margin-top:0">If you do not want to enter every earlier semester, give your CGPA and total credit units so far.</p>
+    <div class="grid three">
+      <div><label for="prevCgpa">CGPA so far</label><input type="number" id="prevCgpa" min="0" max="5" step="0.01" inputmode="decimal"></div>
+      <div><label for="prevUnits">Total units so far</label><input type="number" id="prevUnits" min="0" step="1" inputmode="numeric"></div>
+    </div>
+  </div>
+
+  <div id="semesters"></div>
+  <div class="row" style="margin-bottom:16px">
+    <button id="addSem" class="primary">Add a semester</button>
+    <button id="resetAll">Clear everything</button>
+  </div>
+
+  <div class="card">
+    <h2>Your result</h2>
+    <div class="kpi" id="summary" aria-live="polite"></div>
+    <p id="classText" style="margin:12px 0 0"></p>
+  </div>
+
+  <div class="card" id="chartCard" hidden>
+    <h2>GPA by semester</h2>
+    <div class="chart-box"><canvas id="gpaChart" role="img" aria-label="Line chart of GPA and CGPA for each semester"></canvas></div>
+  </div>
+
+  <div class="card">
+    <h2>Target planner</h2>
+    <p class="note" style="margin-top:0">What GPA do you need in your next semester to reach a target CGPA?</p>
+    <div class="grid three">
+      <div><label for="target">Target CGPA</label><input type="number" id="target" min="0" max="5" step="0.01" value="4.50" inputmode="decimal"></div>
+      <div><label for="nextUnits">Units next semester</label><input type="number" id="nextUnits" min="1" step="1" value="24" inputmode="numeric"></div>
+    </div>
+    <p id="planText" style="margin:12px 0 0" aria-live="polite"></p>
+  </div>
+</div>
+
+<script src="../lib/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

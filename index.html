@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Projects</title>
+<meta name="description" content="Five small statistics and data tools built with plain JavaScript.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .project { display: flex; flex-direction: column; text-decoration: none; color: inherit; height: 100%; margin: 0; }
+  .project:hover { border-color: var(--accent); }
+  .project h2 { color: var(--accent); }
+  .project p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .project .tags { margin-top: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JavaScript Projects</h1>
+  <p class="lead">Five small tools for statistics and data work, written in plain JavaScript with no build step. Each one runs entirely in your browser.</p>
+  <div class="grid two">
+    <a class="card project" href="sampling-simulator/">
+      <h2>Sampling Simulator</h2>
+      <p>Draw samples from a synthetic population and compare simple random, stratified and cluster designs. Watch the sampling distributions build up.</p>
+      <div class="tags"><span class="tag">Simulation</span><span class="tag">Canvas</span><span class="tag">Chart.js</span></div>
+    </a>
+    <a class="card project" href="stats-calculator/">
+      <h2>Statistics Calculator</h2>
+      <p>Paste numbers to get summary statistics, a confidence interval, and one-sample and two-sample t-tests, with a histogram.</p>
+      <div class="tags"><span class="tag">t-tests</span><span class="tag">Chart.js</span></div>
+    </a>
+    <a class="card project" href="cgpa-calculator/">
+      <h2>CGPA Calculator</h2>
+      <p>Nigerian 5.0 scale GPA and CGPA, degree classification, and a planner that shows the GPA you need next semester.</p>
+      <div class="tags"><span class="tag">localStorage</span><span class="tag">Forms</span></div>
+    </a>
+    <a class="card project" href="economy-dashboard/">
+      <h2>Economy Dashboard</h2>
+      <p>Inflation, exchange rate and GDP growth charts for Nigeria and other countries, from the World Bank open data API.</p>
+      <div class="tags"><span class="tag">REST API</span><span class="tag">Chart.js</span></div>
+    </a>
+    <a class="card project" href="sample-size-calculator/">
+      <h2>Sample Size Calculator</h2>
+      <p>How many people do you need to survey? Cochran formulas with finite population, design effect and non-response, with the working shown.</p>
+      <div class="tags"><span class="tag">Survey design</span><span class="tag">Chart.js</span></div>
+    </a>
+  </div>
+  <p class="note" style="margin-top:20px">Source code and notes: see the README in this repository.</p>
+</div>
+</body>
+</html>

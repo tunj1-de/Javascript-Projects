@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economy Dashboard</title>
+<meta name="description" content="Inflation, exchange rate, GDP growth and unemployment for Nigeria and other countries from the World Bank open data API.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; All projects</a>
+  <h1>Economy Dashboard</h1>
+  <p class="lead">Pick an indicator and a country, narrow the years, and compare with another country. Figures are loaded live from the World Bank open data API, so they are annual and usually run one to two years behind.</p>
+
+  <div class="card">
+    <div class="grid three">
+      <div>
+        <label for="indicator">Indicator</label>
+        <select id="indicator">
+          <option value="FP.CPI.TOTL.ZG">Inflation, consumer prices (annual %)</option>
+          <option value="PA.NUS.FCRF">Official exchange rate (local currency per US$)</option>
+          <option value="NY.GDP.MKTP.KD.ZG">GDP growth (annual %)</option>
+          <option value="SL.UEM.TOTL.ZS">Unemployment (% of labour force, ILO estimate)</option>
+        </select>
+      </div>
+      <div>
+        <label for="countryA">Country</label>
+        <select id="countryA"></select>
+      </div>
+      <div>
+        <label for="countryB">Compare with</label>
+        <select id="countryB"><option value="">None</option></select>
+      </div>
+      <div>
+        <label for="fromYear">From year</label>
+        <select id="fromYear"></select>
+      </div>
+      <div>
+        <label for="toYear">To year</label>
+        <select id="toYear"></select>
+      </div>
+    </div>
+    <p class="note" id="status" role="status">Loading data...</p>
+    <p class="error" id="err" role="alert"></p>
+  </div>
+
+  <div class="card">
+    <div class="kpi" id="kpis" aria-live="polite"></div>
+    <div class="chart-box" style="margin-top:14px"><canvas id="chart" role="img" aria-label="Line chart of the selected indicator over time"></canvas></div>
+    <div class="row" style="margin-top:12px">
+      <button id="download">Download the shown data (CSV)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Add your own series</h2>
+    <p class="note" style="margin-top:0">Upload a CSV file with two columns, year and value (one row per year), to draw it on the same chart. This also works when the API cannot be reached.</p>
+    <input type="file" id="csvFile" accept=".csv,text/csv" aria-label="Upload a CSV file">
+    <p class="error" id="csvErr" role="alert"></p>
+  </div>
+
+  <p class="note">Source: World Bank, World Development Indicators (open data API). Data is loaded in your browser and cached on your device for 24 hours.</p>
+</div>
+
+<script src="../lib/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

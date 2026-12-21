@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Size Calculator</title>
+<meta name="description" content="Required sample size for a proportion, a mean or a comparison of two proportions, with the working shown.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; All projects</a>
+  <h1>Sample Size Calculator</h1>
+  <p class="lead">How many people do you need to survey? Choose what you want to estimate, enter your assumptions, and see the answer together with the full working.</p>
+
+  <div class="card">
+    <label for="mode">What do you want to do?</label>
+    <select id="mode">
+      <option value="prop">Estimate a percentage (proportion)</option>
+      <option value="mean">Estimate an average (mean)</option>
+      <option value="two">Compare two percentages (two groups)</option>
+    </select>
+
+    <div class="grid three">
+      <div>
+        <label for="conf">Confidence level</label>
+        <select id="conf"><option value="0.90">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select>
+      </div>
+
+      <div data-mode="prop">
+        <label for="prop">Expected percentage (%)</label>
+        <input type="number" id="prop" value="50" min="0.1" max="99.9" step="any" inputmode="decimal">
+      </div>
+      <div data-mode="prop">
+        <label for="moe">Margin of error (+/- percentage points)</label>
+        <input type="number" id="moe" value="5" min="0.1" step="any" inputmode="decimal">
+      </div>
+
+      <div data-mode="mean">
+        <label for="sd">Expected standard deviation</label>
+        <input type="number" id="sd" value="15" min="0.0001" step="any" inputmode="decimal">
+      </div>
+      <div data-mode="mean">
+        <label for="moeMean">Margin of error (+/- in the same units)</label>
+        <input type="number" id="moeMean" value="2" min="0.0001" step="any" inputmode="decimal">
+      </div>
+
+      <div data-mode="two">
+        <label for="p1">Percentage in group 1 (%)</label>
+        <input type="number" id="p1" value="40" min="0.1" max="99.9" step="any" inputmode="decimal">
+      </div>
+      <div data-mode="two">
+        <label for="p2">Percentage in group 2 (%)</label>
+        <input type="number" id="p2" value="50" min="0.1" max="99.9" step="any" inputmode="decimal">
+      </div>
+      <div data-mode="two">
+        <label for="power">Power</label>
+        <select id="power"><option value="0.80" selected>80%</option><option value="0.90">90%</option><option value="0.95">95%</option></select>
+      </div>
+
+      <div data-mode="prop mean">
+        <label for="popN">Population size (optional)</label>
+        <input type="number" id="popN" min="2" step="1" placeholder="leave empty if very large" inputmode="numeric">
+      </div>
+      <div>
+        <label for="deff">Design effect</label>
+        <input type="number" id="deff" value="1" min="0.1" step="any" inputmode="decimal">
+      </div>
+      <div>
+        <label for="resp">Expected response rate (%)</label>
+        <input type="number" id="resp" value="100" min="1" max="100" step="any" inputmode="decimal">
+      </div>
+    </div>
+    <p class="note">Use 50% when you have no idea of the percentage, because it gives the largest (safest) sample. A design effect of 1 means simple random sampling; use a larger value for cluster designs (for example 1.5 to 2.5).</p>
+    <p class="error" id="err" role="alert"></p>
+  </div>
+
+  <div class="card">
+    <h2>Result</h2>
+    <div class="kpi" id="result" aria-live="polite"></div>
+    <p class="note" id="resultNote"></p>
+    <h3>Working</h3>
+    <ol id="steps" style="padding-left:20px;margin:0"></ol>
+  </div>
+
+  <div class="card">
+    <h2>How the answer changes</h2>
+    <div class="chart-box"><canvas id="chart" role="img" aria-label="Chart of required sample size against margin of error or difference"></canvas></div>
+    <p class="note" id="chartNote"></p>
+  </div>
+</div>
+
+<script src="../lib/chart.umd.js"></script>
+<script src="../assets/statlib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
